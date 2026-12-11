@@ -1,0 +1,6 @@
+{
+  "name": "Aquarium World",
+  "description": "Discover the Beauty of Aquatic Life — Premium Aquarium Fish, Rimless Tanks, Equipment, Aquatic Plants & Fish Food with Local Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

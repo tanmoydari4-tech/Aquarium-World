@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile information isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "bn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "Customer saved local delivery address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "addressLine": { "type": "string", "maxLength": 300 },
+        "area": { "type": "string", "maxLength": 120 },
+        "pincode": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4,10}$" },
+        "instructions": { "type": "string", "maxLength": 300 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phone", "addressLine", "area", "pincode", "isDefault", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved product in customer wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "addedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Aquarium World product category and subcategories.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "nameBn": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "descriptionBn": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "subcategories": { "type": "array" },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "nameBn", "subcategories", "displayOrder", "isActive"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Aquarium product including live fish care specifications and variants.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "nameBn": { "type": "string", "maxLength": 180 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "isLiveFish": { "type": "boolean" },
+        "originalPrice": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "descriptionBn": { "type": "string", "maxLength": 2000 },
+        "stock": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "fishAvailable": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "specialOffer": { "type": "boolean" },
+        "images": { "type": "array" },
+        "visualKey": { "type": "string", "maxLength": 80 },
+        "specs": { "type": "object" },
+        "variants": { "type": "array" },
+        "fishDetails": { "type": "object" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "nameBn", "categoryId", "subcategory", "isLiveFish", "originalPrice", "discountPrice", "description", "stock", "isActive", "fishAvailable", "images", "updatedAt"]
+    },
+    "DeliveryArea": {
+      "title": "DeliveryArea",
+      "description": "Admin-controlled local delivery zone with PIN codes, charges, and live fish transport rules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "nameBn": { "type": "string", "maxLength": 140 },
+        "pincodes": { "type": "array" },
+        "deliveryCharge": { "type": "number" },
+        "minOrderValue": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "liveFishAllowed": { "type": "boolean" },
+        "liveFishCharge": { "type": "number" },
+        "liveFishNotes": { "type": "string", "maxLength": 400 },
+        "estimatedTime": { "type": "string", "maxLength": 80 },
+        "isEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "pincodes", "deliveryCharge", "minOrderValue", "freeDeliveryThreshold", "liveFishAllowed", "liveFishCharge", "isEnabled", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 40 },
+        "discountType": { "type": "string", "enum": ["percent", "flat"] },
+        "discountValue": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "code", "discountType", "discountValue", "minOrder", "isActive"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer e-commerce order with local delivery metadata and payment verification status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "addressLine": { "type": "string", "maxLength": 300 },
+        "areaId": { "type": "string", "maxLength": 80 },
+        "areaName": { "type": "string", "maxLength": 120 },
+        "pincode": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4,10}$" },
+        "instructions": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array" },
+        "hasLiveFish": { "type": "boolean" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "deliveryCharge": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "online", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "pending_verification", "verified_online", "confirmed", "failed", "refunded"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "gatewayPaymentId": { "type": "string", "maxLength": 120 },
+        "serverVerificationHash": { "type": "string", "maxLength": 120 },
+        "orderStatus": { "type": "string", "enum": ["order_placed", "payment_pending", "payment_confirmed", "processing", "packed", "out_for_delivery", "delivered", "cancelled"] },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "phone", "addressLine", "areaId", "areaName", "pincode", "items", "hasLiveFish", "subtotal", "discountAmount", "deliveryCharge", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product review.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userLocation": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "isApproved", "createdAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage hero and promotional banner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "titleBn": { "type": "string", "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "subtitleBn": { "type": "string", "maxLength": 360 },
+        "ctaText": { "type": "string", "maxLength": 60 },
+        "ctaTextBn": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "targetCategory": { "type": "string", "maxLength": 80 },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["id", "title", "titleBn", "subtitle", "ctaText", "imageUrl", "isActive", "displayOrder"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global store configuration managed by admin.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "taglineBn": { "type": "string", "maxLength": 240 },
+        "whatsappNumber": { "type": "string", "maxLength": 24 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "supportPhone": { "type": "string", "maxLength": 24 },
+        "storeAddress": { "type": "string", "maxLength": 300 },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "announcementTextBn": { "type": "string", "maxLength": 280 },
+        "liveFishGlobalEnabled": { "type": "boolean" },
+        "liveFishGlobalNotice": { "type": "string", "maxLength": 400 },
+        "liveFishGlobalNoticeBn": { "type": "string", "maxLength": 440 },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "upiMerchantName": { "type": "string", "maxLength": 120 },
+        "upiQrUrl": { "type": "string", "maxLength": 2000 },
+        "onlinePaymentEnabled": { "type": "boolean" },
+        "codEnabled": { "type": "boolean" },
+        "codMaxOrder": { "type": "number" },
+        "codLiveFishAllowed": { "type": "boolean" },
+        "defaultLanguage": { "type": "string", "enum": ["en", "bn"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "whatsappNumber", "liveFishGlobalEnabled", "upiId", "onlinePaymentEnabled", "codEnabled", "defaultLanguage", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email newsletter subscription.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry from Contact Us page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles accessible only to the owner or admin."
+    },
+    "/users/{uid}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/SavedAddress" },
+      "description": "Customer saved local delivery addresses."
+    },
+    "/users/{uid}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer wishlisted product references."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized store administrators."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable product categories managed by admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable aquarium catalog products managed by admins."
+    },
+    "/delivery_areas/{areaId}": {
+      "schema": { "$ref": "#/entities/DeliveryArea" },
+      "description": "Publicly readable local delivery zones managed by admins."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Store coupons readable for checkout validation and managed by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders restricted to owner and admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Approved product reviews readable publicly and created by authenticated customers."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Homepage banners managed by admins."
+    },
+    "/store_settings/{docId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront configuration settings readable publicly and editable only by admins."
+    },
+    "/newsletter_subscribers/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter signups writeable publicly and readable only by admins."
+    },
+    "/contact_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact inquiries writeable publicly and readable only by admins."
+    }
+  }
+}
